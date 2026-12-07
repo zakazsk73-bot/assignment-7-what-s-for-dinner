@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's For Dinner</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+ 
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ 
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-circle text-white">
+          <i class="fa-solid fa-utensils"></i>
+        </span>
+        <div>
+          <span class="d-block lh-1 fs-5 text-dark">What's For Dinner</span>
+          <small class="text-muted fw-normal" style="font-size: 0.75rem;">Your daily meal inspiration</small>
+        </div>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light rounded-circle text-secondary" title="Saved Recipes">
+          <i class="fa-solid fa-bookmark"></i>
+        </button>
+        <button class="btn btn-light rounded-circle text-secondary" title="History">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </button>
+        <img
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+          alt="User Avatar"
+          class="rounded-circle object-fit-cover border border-2 border-warning"
+          width="38"
+          height="38"
+        />
+      </div>
+    </div>
+  </nav>
+
+ 
+  <main class="container py-4 py-lg-5">
+    <div class="card recipe-main-card border-0 shadow-lg overflow-hidden rounded-4">
+      <div class="row g-0">
+        
+        <div class="col-lg-5 position-relative bg-dark">
+          <img
+            id="recipeImage"
+            src=""
+            alt="Recipe Image"
+            class="w-100 h-100 object-fit-cover recipe-hero-img"
+          />
+
+        
+          <div class="position-absolute top-0 start-0 m-3 bg-white rounded-pill px-3 py-1 shadow-sm d-flex align-items-center gap-1">
+            <i class="fa-solid fa-star text-warning"></i>
+            <span id="recipeRating" class="fw-bold text-dark small">4.8</span>
+            <span id="recipeReviews" class="text-muted small">(320 reviews)</span>
+          </div>
+
+         
+          <div class="position-absolute bottom-0 start-0 end-0 m-3 bg-white rounded-4 p-3 shadow">
+            <div class="row text-center g-2">
+              <div class="col-4 border-end">
+                <i class="fa-regular fa-clock text-orange mb-1"></i>
+                <div class="text-muted" style="font-size: 0.72rem;">Prep Time</div>
+                <div id="prepTime" class="fw-bold text-dark small">15 min</div>
+              </div>
+              <div class="col-4 border-end">
+                <i class="fa-solid fa-fire-burner text-danger mb-1"></i>
+                <div class="text-muted" style="font-size: 0.72rem;">Cook Time</div>
+                <div id="cookTime" class="fw-bold text-dark small">25 min</div>
+              </div>
+              <div class="col-4">
+                <i class="fa-solid fa-users text-primary mb-1"></i>
+                <div class="text-muted" style="font-size: 0.72rem;">Servings</div>
+                <div id="servings" class="fw-bold text-dark small">4 people</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7 bg-white p-4 p-md-5 d-flex flex-column">
+        
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="d-flex gap-2">
+              <span id="difficultyBadge" class="badge rounded-pill bg-success-subtle text-success px-3 py-2">Easy</span>
+              <span id="categoryBadge" class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2">Italian</span>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-soft-orange rounded-3" title="Bookmark">
+                <i class="fa-regular fa-bookmark"></i>
+              </button>
+              <button class="btn btn-soft-orange rounded-3" title="Share">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </div>
+
+         
+          <h1 id="recipeTitle" class="h2 fw-bold text-dark mb-1">Recipe Title</h1>
+          <p id="recipeDesc" class="text-muted mb-3">Recipe short description goes here.</p>
+
+          
+          <div id="timeAlert" class="alert alert-danger border-0 border-start border-4 border-danger d-none align-items-center gap-3 py-2 px-3 rounded-3 mb-4" role="alert">
+            <i class="fa-solid fa-triangle-exclamation fs-5 text-danger"></i>
+            <div>
+              <strong class="d-block small">Extended Preparation Time</strong>
+              <span class="small">This recipe requires more than 45 minutes to prepare. Plan accordingly!</span>
+            </div>
+          </div>
+
+          <ul class="nav nav-tabs recipe-tabs border-bottom mb-4" id="recipeTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-semibold" id="ingredients-tab" data-bs-toggle="tab" data-bs-target="#ingredients-pane" type="button" role="tab">
+                <i class="fa-solid fa-list-check me-1"></i> Ingredients
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="instructions-tab" data-bs-toggle="tab" data-bs-target="#instructions-pane" type="button" role="tab">
+                <i class="fa-solid fa-book-open me-1"></i> Instructions
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="nutrition-tab" data-bs-toggle="tab" data-bs-target="#nutrition-pane" type="button" role="tab">
+                <i class="fa-solid fa-chart-pie me-1"></i> Nutrition
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-semibold" id="tips-tab" data-bs-toggle="tab" data-bs-target="#tips-pane" type="button" role="tab">
+                <i class="fa-solid fa-lightbulb me-1"></i> Chef's Tips
+              </button>
+            </li>
+          </ul>
+
+          
+          <div class="tab-content flex-grow-1 mb-4" id="recipeTabContent">
+            <!-- Ingredients Tab -->
+            <div class="tab-pane fade show active" id="ingredients-pane" role="tabpanel">
+              <div class="bg-cream rounded-4 p-3 p-md-4">
+                <ul id="ingredientsList" class="list-unstyled mb-0 d-flex flex-column gap-2"></ul>
+              </div>
+            </div>
+
+           
+            <div class="tab-pane fade" id="instructions-pane" role="tabpanel">
+              <ol id="instructionsList" class="list-unstyled mb-0 d-flex flex-column gap-3"></ol>
+            </div>
+
+       
+            <div class="tab-pane fade" id="nutrition-pane" role="tabpanel">
+              <div class="row g-3" id="nutritionGrid"></div>
+            </div>
+
+        
+            <div class="tab-pane fade" id="tips-pane" role="tabpanel">
+              <div id="tipsList" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+
+        
+          <div class="pt-3 border-top">
+            <button id="tryAnotherBtn" type="button" class="btn btn-orange text-white fw-semibold px-4 py-2 rounded-3 shadow-sm">
+              <i class="fa-solid fa-rotate me-2"></i> Try Another Recipe
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+ 
+  <script src="app.js"></script>
+</body>
+</html>

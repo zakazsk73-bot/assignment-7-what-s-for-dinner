@@ -1,0 +1,82 @@
+:root {
+  --primary-orange: #ff5722;
+  --primary-orange-hover: #e64a19;
+  --soft-orange: #fff3ee;
+  --cream-bg: #fffaf5;
+}
+
+body {
+  background-color: var(--cream-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #ff6b35, #ff3d00);
+}
+
+.text-orange {
+  color: var(--primary-orange);
+}
+
+.bg-cream {
+  background-color: var(--cream-bg);
+}
+
+.btn-orange {
+  background: linear-gradient(135deg, #ff6b35, #ff4500);
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-orange:hover {
+  background: linear-gradient(135deg, #ff5722, #e63e00);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 87, 34, 0.3);
+}
+
+.btn-soft-orange {
+  background-color: var(--soft-orange);
+  color: var(--primary-orange);
+  border: none;
+}
+
+.btn-soft-orange:hover {
+  background-color: #ffe2d6;
+  color: var(--primary-orange-hover);
+}
+
+.recipe-hero-img {
+  min-height: 420px;
+  max-height: 680px;
+}
+
+
+.recipe-tabs .nav-link {
+  color: #6c757d;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.recipe-tabs .nav-link:hover {
+  color: var(--primary-orange);
+}
+
+.recipe-tabs .nav-link.active {
+  color: var(--primary-orange);
+  border-bottom: 2px solid var(--primary-orange);
+  background: transparent;
+}
+
+.step-badge {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  background-color: var(--primary-orange);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
